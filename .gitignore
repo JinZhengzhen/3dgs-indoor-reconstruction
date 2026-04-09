@@ -1,0 +1,21 @@
+# Large binary files (use Git LFS or GitHub Releases)
+*.ply
+*.splat
+*.bag
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# COLMAP
+*.db
+*.db-shm
+*.db-wal
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+build/
