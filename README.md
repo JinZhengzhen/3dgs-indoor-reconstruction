@@ -52,7 +52,8 @@ opensplat \
 ├── scripts/
 │   ├── tum_to_colmap.py          # TUM trajectory → COLMAP text format
 │   ├── generate_sparse_points.py  # Generate seed 3D points from cameras
-│   └── prepare_opensplat_input.py # Subsample images & prepare workspace
+│   ├── prepare_opensplat_input.py # Subsample images & prepare workspace
+│   └── ply_to_splat.py           # Convert PLY → .splat for web viewers
 ├── colmap_input/
 │   └── sparse/0/
 │       ├── cameras.txt            # Camera intrinsics (PINHOLE)
@@ -66,10 +67,29 @@ opensplat \
 
 ## Viewing the Results
 
-Load the `.ply` file in any Gaussian Splatting viewer:
+### Quick Start (Web)
 
-- [SuperSplat](https://playcanvas.com/supersplat/editor) (web-based)
-- [gsplat.js](https://github.com/nicovanbentum/GaussianSplatViewer)
+1. Download `splat.ply` or `splat.splat` from [Releases](../../releases/tag/v1.0)
+2. Open [PlayCanvas Viewer](https://playcanvas.com/viewer) or [SuperSplat Editor](https://playcanvas.com/supersplat/editor)
+3. Drag & drop the file into the viewer
+
+Or paste this URL directly in the PlayCanvas Viewer's "Load from URL" field:
+```
+https://github.com/JinZhengzhen/3dgs-indoor-reconstruction/releases/download/v1.0/splat.ply
+```
+
+### Available Formats
+
+| File | Size | Format |
+|------|------|--------|
+| `splat.ply` | 765 MB | Standard 3DGS PLY (full precision) |
+| `splat.splat` | 99 MB | Compact binary format (faster loading) |
+
+### Compatible Viewers
+
+- [PlayCanvas Viewer](https://playcanvas.com/viewer) — supports `.ply` URL loading
+- [SuperSplat Editor](https://playcanvas.com/supersplat/editor) — web-based, drag & drop
+- [gsplat.js Viewer](https://github.com/nicovanbentum/GaussianSplatViewer)
 - [Luma AI](https://lumalabs.ai/interactive-scenes)
 
 ## Dependencies
